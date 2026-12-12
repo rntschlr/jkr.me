@@ -18,7 +18,7 @@ Personal site for Jack Rentschler. Infrastructure, Linux, and fintech, based in 
 
 ### Prerequisites
 
-- Node.js 22+
+- Node.js 22.19.0 or later on the 22.x line, or Node.js 24+
 - npm 10+
 - [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/) (included as a dev dependency)
 

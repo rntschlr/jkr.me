@@ -39,8 +39,8 @@ export function About() {
                 <div className="about-stat-label">{t.about.statBuilding}</div>
               </div>
               <div>
-                <div className="about-stat-value">&infin;</div>
-                <div className="about-stat-label">{t.about.statCuriosity}</div>
+                <div className="about-stat-value">{t.about.statHere}</div>
+                <div className="about-stat-label">{t.about.statHereLabel}</div>
               </div>
             </div>
           </div>

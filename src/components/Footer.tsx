@@ -32,9 +32,7 @@ export function Footer() {
             </li>
           </ul>
         </div>
-        <div className="footer-copy">
-          &copy; {new Date().getFullYear()} Jack Rentschler. {t.footer.builtWith}
-        </div>
+        <div className="footer-copy">&copy; {new Date().getFullYear()} Jack Rentschler</div>
       </div>
     </footer>
   );

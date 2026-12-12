@@ -33,7 +33,7 @@
 
 .lab-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
   overflow: hidden;
   border: 1px solid var(--border);
@@ -45,9 +45,7 @@
   position: relative;
   padding: 1.5rem;
   background: var(--bg-card);
-  transition:
-    background-color 0.3s var(--ease-out),
-    transform 0.3s var(--ease-out);
+  transition: background-color 0.3s var(--ease-out);
 }
 
 .lab-card::before {
@@ -64,7 +62,6 @@
 
 .lab-card:hover {
   background: var(--bg-card-hover);
-  transform: translateY(-2px);
 }
 
 .lab-card:hover::before {
@@ -145,6 +142,18 @@
 .lab-repo-link:focus-visible {
   color: var(--accent);
   border-bottom-color: var(--accent);
+}
+
+@media (max-width: 980px) {
+  .lab-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .lab-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 560px) {

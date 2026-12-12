@@ -65,5 +65,4 @@ export const HOMELAB_META: Array<{ icon: React.ReactNode; tags: string[] }> = [
   },
 ];
 
-/** Public, sanitised link to the full architecture write-up. */
 export const HOMELAB_REPO = "https://github.com/rntschlr/homelab";

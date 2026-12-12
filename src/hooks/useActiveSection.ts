@@ -46,9 +46,17 @@ export function useActiveSection() {
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
+
+    // A language switch reflows the copy without scrolling or resizing the
+    // window. The main column's size changes when that happens.
+    const main = document.getElementById("main");
+    const reflow = new ResizeObserver(schedule);
+    if (main) reflow.observe(main);
+
     return () => {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      reflow.disconnect();
       if (frame) cancelAnimationFrame(frame);
     };
   }, []);

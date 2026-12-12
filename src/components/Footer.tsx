@@ -13,7 +13,7 @@ export function Footer() {
           </div>
           <ul className="footer-links">
             <li>
-              <a href="mailto:johnkrentschler@icloud.com">Email</a>
+              <a href="mailto:johnkrentschler@icloud.com">{t.footer.email}</a>
             </li>
             <li>
               <a href="https://github.com/rntschlr" target="_blank" rel="noopener noreferrer">

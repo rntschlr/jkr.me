@@ -25,7 +25,7 @@ export interface Translation {
     label: string;
     heading: string;
     desc: string;
-    items: Array<{ title: string; desc: string }>;
+    items: Array<{ title: string; desc: string; tags: string[] }>;
   };
   homelab: {
     label: string;
@@ -34,13 +34,15 @@ export interface Translation {
     statusLabel: string;
     statusValue: string;
     repoLink: string;
-    items: Array<{ title: string; desc: string }>;
+    items: Array<{ title: string; desc: string; tags: string[] }>;
   };
   projects: {
     label: string;
     heading: string;
     desc: string;
     viewGithub: string;
+    code: string;
+    live: string;
     items: Array<{ title: string; desc: string; alt: string }>;
   };
   about: {
@@ -89,6 +91,7 @@ export interface Translation {
     errGeneric: string;
   };
   footer: {
+    email: string;
     backToTop: string;
   };
 }
@@ -150,26 +153,32 @@ export const translations: Record<"en" | "hu", Translation> = {
         {
           title: "Linux and virtualisation",
           desc: "Proxmox on hardware I own. LXC and KVM, a snapshot before I change anything, Debian underneath.",
+          tags: ["Proxmox VE", "LXC", "KVM", "Linux", "Debian"],
         },
         {
           title: "Networking",
           desc: "DNS and DHCP on a network I ran at home, Tailscale for remote access, and routing and switching while I study for the CCNA.",
+          tags: ["DNS", "DHCP", "Tailscale", "WireGuard", "CCNA"],
         },
         {
           title: "Security",
           desc: "SSH keys instead of passwords, a default-deny firewall, and least privilege on the services I host. Studying for Security+.",
+          tags: ["SSH keys", "Firewalls", "Hardening", "Security+"],
         },
         {
           title: "Containers and monitoring",
           desc: "Docker and Compose behind Nginx Proxy Manager. Uptime Kuma for alerts, backups on a schedule, Portainer when I want a UI.",
+          tags: ["Docker", "Compose", "Nginx Proxy Manager", "Uptime Kuma", "Portainer"],
         },
         {
           title: "Software",
           desc: "TypeScript and React for the web, Python for scripts and CLIs. Some C, C++, and Java. Node when the API can stay small.",
+          tags: ["TypeScript", "React", "Python", "Node.js", "C/C++", "Java"],
         },
         {
           title: "Data and finance",
           desc: "SQL and Excel, plus five years of credit and market risk. KYC and AML from that work. I've used a Bloomberg Terminal.",
+          tags: ["SQL", "Excel", "Credit risk", "KYC / AML", "Bloomberg"],
         },
       ],
     },
@@ -185,26 +194,32 @@ export const translations: Record<"en" | "hu", Translation> = {
         {
           title: "Virtualisation",
           desc: "Proxmox VE with LXC and KVM on the same host. Snapshot before a change. Memory split between services that stay on and lab VMs I start when I need them.",
+          tags: ["Proxmox VE", "LXC", "KVM", "Debian"],
         },
         {
           title: "DNS and filtering",
           desc: "Pi-hole as the resolver for the LAN. Blocklists, internal names for the hosts, and DHCP on the router pointed at it so a device can't quietly use something else.",
+          tags: ["Pi-hole", "DNS", "DHCP", "Blocklists"],
         },
         {
           title: "Remote access",
           desc: "Tailscale between the hypervisor, the VMs, my laptop, and my phone. Subnet routing so the LAN is reachable from outside. TLS for internal services comes from Tailscale Serve.",
+          tags: ["Tailscale", "WireGuard", "Subnet routing", "TLS"],
         },
         {
           title: "Containers",
           desc: "Docker on one VM, Portainer for the UI. Nginx Proxy Manager in front, plus a password vault, document store, monitoring, and a status page. Each service has its own compose file.",
+          tags: ["Docker", "Portainer", "Nginx Proxy Manager", "Compose"],
         },
         {
           title: "Monitoring",
           desc: "Uptime Kuma checks services every minute and alerts when one fails. A Homepage dashboard reads container health from the Docker socket, next to CPU, memory, and disk.",
+          tags: ["Uptime Kuma", "Homepage", "Health checks", "Alerting"],
         },
         {
           title: "Hardening",
           desc: "SSH keys only. The firewall denies by default. A UPS shuts the host down cleanly if the power goes, so a disk doesn't get torn up. Backups on a schedule, patches weekly.",
+          tags: ["SSH keys", "Firewall", "UPS / NUT", "Backups"],
         },
       ],
     },
@@ -213,6 +228,8 @@ export const translations: Record<"en" | "hu", Translation> = {
       heading: "Projects",
       desc: "Small tools and sites. All of them are online.",
       viewGithub: "GitHub profile",
+      code: "Code",
+      live: "Live",
       items: [
         {
           title: "Travel blog",
@@ -283,6 +300,7 @@ export const translations: Record<"en" | "hu", Translation> = {
       errGeneric: "That didn't send. Try again in a minute.",
     },
     footer: {
+      email: "Email",
       backToTop: "Back to top",
     },
   },
@@ -302,7 +320,7 @@ export const translations: Record<"en" | "hu", Translation> = {
       cta: "Írj rám",
       viewProjects: "Projektek",
       downloadCv: "Önéletrajz",
-      availabilityLabel: "Nyitott vagyok",
+      availabilityLabel: "Nyitott",
       portraitNote: "Magyarország",
       portraitAlt: "Jack Rentschler portréja",
       deskTitle: "Röviden",
@@ -343,26 +361,32 @@ export const translations: Record<"en" | "hu", Translation> = {
         {
           title: "Linux és virtualizáció",
           desc: "Proxmox egy saját gépen. LXC és KVM, pillanatkép minden változtatás előtt, alatta Debian.",
+          tags: ["Proxmox VE", "LXC", "KVM", "Linux", "Debian"],
         },
         {
           title: "Hálózat",
           desc: "DNS és DHCP a saját hálózatomon, Tailscale a távoli eléréshez, útválasztás és kapcsolás a CCNA-felkészülés mellett.",
+          tags: ["DNS", "DHCP", "Tailscale", "WireGuard", "CCNA"],
         },
         {
           title: "Biztonság",
           desc: "Jelszó helyett SSH-kulcs, alapból tiltó tűzfal, a szolgáltatásoknak csak a szükséges jog. A Security+ anyagát tanulom.",
+          tags: ["SSH kulcs", "Tűzfal", "Megerősítés", "Security+"],
         },
         {
           title: "Konténerek és felügyelet",
           desc: "Docker és Compose, elől Nginx Proxy Manager. Uptime Kuma riaszt, a mentés ütemezett, Portainer ha felületet akarok.",
+          tags: ["Docker", "Compose", "Nginx Proxy Manager", "Uptime Kuma", "Portainer"],
         },
         {
           title: "Szoftver",
           desc: "Webre TypeScript és React, scriptekre és CLI-re Python. Van C, C++ és Java is korábbról. Node, ha az API kicsi maradhat.",
+          tags: ["TypeScript", "React", "Python", "Node.js", "C/C++", "Java"],
         },
         {
           title: "Adat és pénzügy",
           desc: "SQL és Excel a számokra. Öt év hitel- és piaci kockázat, KYC és AML abból a munkából. Bloomberg Terminált is használtam.",
+          tags: ["SQL", "Excel", "Hitelkockázat", "KYC / AML", "Bloomberg"],
         },
       ],
     },
@@ -378,26 +402,32 @@ export const translations: Record<"en" | "hu", Translation> = {
         {
           title: "Virtualizáció",
           desc: "Proxmox VE, LXC és KVM ugyanazon a gépen. Változtatás előtt pillanatkép. A memóriát a mindig futó szolgáltatások és a csak néha indított labor-VM-ek között osztom.",
+          tags: ["Proxmox VE", "LXC", "KVM", "Debian"],
         },
         {
           title: "DNS és szűrés",
           desc: "A Pi-hole a helyi hálózat feloldója. Szűrőlisták, belső nevek a gépeknek, és a router DHCP-je rá van állítva, hogy egy eszköz ne tudjon csendben mást használni.",
+          tags: ["Pi-hole", "DNS", "DHCP", "Szűrőlisták"],
         },
         {
           title: "Távoli elérés",
           desc: "Tailscale a hipervizor, a VM-ek, a laptop és a telefonom között. Alhálózati útválasztással a helyi háló kívülről is elérhető. A belső szolgáltatások tanúsítványát a Tailscale Serve adja.",
+          tags: ["Tailscale", "WireGuard", "Alhálózati útválasztás", "TLS"],
         },
         {
           title: "Konténerek",
           desc: "Docker egy VM-en, Portainer a felülethez. Elől Nginx Proxy Manager, mögötte jelszószéf, dokumentumtár, monitorozás és állapotoldal. Minden szolgáltatásnak saját compose-fájlja van.",
+          tags: ["Docker", "Portainer", "Nginx Proxy Manager", "Compose"],
         },
         {
           title: "Monitorozás",
-          desc: "Az Uptime Kuma percenként nézi a szolgáltatásokat, és szól, ha valamelyik elhasal. A Homepage a Docker socketből olvassa a konténerek állapotát, a CPU, a memória és a lemez mellett.",
+          desc: "Az Uptime Kuma percenként nézi a szolgáltatásokat, és szól, ha valamelyik leáll. A Homepage a Docker socketből olvassa a konténerek állapotát, a CPU, a memória és a lemez mellett.",
+          tags: ["Uptime Kuma", "Homepage", "Állapotellenőrzés", "Riasztás"],
         },
         {
           title: "Megerősítés",
           desc: "Csak SSH-kulcs. A tűzfal alapból tilt. Szünetmentes táp szabályosan leállítja a gépet, ha elmegy az áram, hogy a lemez ne sérüljön. Mentés ütemezve, frissítés hetente.",
+          tags: ["SSH kulcs", "Tűzfal", "UPS / NUT", "Mentések"],
         },
       ],
     },
@@ -406,6 +436,8 @@ export const translations: Record<"en" | "hu", Translation> = {
       heading: "Projektek",
       desc: "Kisebb eszközök és oldalak. Mindegyik fent van.",
       viewGithub: "GitHub-profil",
+      code: "Kód",
+      live: "Élő",
       items: [
         {
           title: "Utazási blog",
@@ -476,6 +508,7 @@ export const translations: Record<"en" | "hu", Translation> = {
       errGeneric: "Nem sikerült. Próbáld meg újra pár perc múlva.",
     },
     footer: {
+      email: "E-mail",
       backToTop: "Vissza a tetejére",
     },
   },

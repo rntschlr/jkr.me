@@ -1,19 +1,26 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NAV_SECTIONS } from "@/constants/sections";
 
 export function useActiveSection() {
   const [active, setActive] = useState("");
+  const ratios = useRef(new Map<string, number>());
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        let best: IntersectionObserverEntry | null = null;
         for (const entry of entries) {
-          if (entry.isIntersecting && (!best || entry.intersectionRatio > best.intersectionRatio)) {
-            best = entry;
+          ratios.current.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+        }
+
+        let bestId = "";
+        let bestRatio = 0;
+        for (const [id, ratio] of ratios.current) {
+          if (ratio > bestRatio) {
+            bestRatio = ratio;
+            bestId = id;
           }
         }
-        if (best) setActive(best.target.id);
+        setActive(bestId);
       },
       { rootMargin: "-20% 0px -60% 0px" },
     );

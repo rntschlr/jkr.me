@@ -48,14 +48,11 @@ const iconChart = (
   </svg>
 );
 
-export const SKILL_META: Array<{ icon: ReactNode; tags: string[] }> = [
-  { icon: iconServer, tags: ["Proxmox VE", "LXC", "KVM", "Linux", "Debian"] },
-  { icon: iconNetwork, tags: ["DNS", "DHCP", "Tailscale", "WireGuard", "CCNA"] },
-  { icon: iconShield, tags: ["SSH keys", "Firewalls", "Hardening", "Security+"] },
-  {
-    icon: iconContainers,
-    tags: ["Docker", "Compose", "Nginx Proxy Manager", "Uptime Kuma", "Portainer"],
-  },
-  { icon: iconCode, tags: ["TypeScript", "React", "Python", "Node.js", "C/C++", "Java"] },
-  { icon: iconChart, tags: ["SQL", "Excel", "Credit risk", "KYC / AML", "Bloomberg"] },
+export const SKILL_META: Array<{ icon: ReactNode }> = [
+  { icon: iconServer },
+  { icon: iconNetwork },
+  { icon: iconShield },
+  { icon: iconContainers },
+  { icon: iconCode },
+  { icon: iconChart },
 ];

@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
 import { NAV_SECTIONS } from "@/constants/sections";
 
-// The active item is the last section whose top has crossed the line under
-// the navbar. A wide observation band skips a short section, because the
-// next one is already inside the band when the short one arrives.
 function sectionAtNavLine(): string {
   const navHeight = document.querySelector("nav")?.getBoundingClientRect().height ?? 64;
   const scrollPadding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
@@ -15,8 +12,7 @@ function sectionAtNavLine(): string {
     if (el && el.getBoundingClientRect().top <= line) current = id;
   }
 
-  // The last section can sit on screen without its heading ever reaching the
-  // line, once the page has no further room to scroll.
+  // On a tall window the last heading can stay below the line at the end of the page.
   const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
   if (atEnd) {
     const last = [...NAV_SECTIONS].reverse().find((id) => document.getElementById(id));
@@ -47,8 +43,7 @@ export function useActiveSection() {
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
 
-    // A language switch reflows the copy without scrolling or resizing the
-    // window. The main column's size changes when that happens.
+    // A language switch changes this column's height without scrolling or resizing.
     const main = document.getElementById("main");
     const reflow = new ResizeObserver(schedule);
     if (main) reflow.observe(main);

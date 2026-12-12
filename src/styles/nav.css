@@ -84,17 +84,24 @@
 .lang-toggle {
   height: 40px;
   min-width: 40px;
-  padding: 0 0.5rem;
+  padding: 0 0.55rem;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-sm);
-  font-size: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   line-height: 1;
-  transition: background 0.2s;
+  color: var(--text-secondary);
+  transition:
+    background 0.2s,
+    color 0.2s;
 }
 
 .lang-toggle:hover {
+  color: var(--accent-strong);
   background: var(--accent-dim);
 }
 

@@ -114,11 +114,6 @@
   padding: 1.5rem;
 }
 
-.visually-hidden-field {
-  position: absolute;
-  left: -9999px;
-}
-
 .form-group {
   margin-bottom: 1.5rem;
 }

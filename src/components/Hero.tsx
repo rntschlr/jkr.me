@@ -26,10 +26,7 @@ export function Hero() {
 
             <p className="hero-eyebrow">{t.hero.eyebrow}</p>
 
-            <h1 className="hero-name">
-              {t.hero.headingLead}
-              <span>{t.hero.headingAccent}</span>
-            </h1>
+            <h1 className="hero-name">Jack Rentschler</h1>
 
             <p className="hero-desc">{t.hero.desc}</p>
 
@@ -70,14 +67,13 @@ export function Hero() {
               </div>
               <div className="hero-portrait-caption">
                 <span>{t.hero.availabilityLabel}</span>
-                <strong>Finance × Code</strong>
+                <strong>{t.hero.portraitNote}</strong>
               </div>
             </div>
 
             <div className="hero-board">
               <div className="hero-board-header">
                 <span>{t.hero.deskTitle}</span>
-                <span>live brief</span>
               </div>
               {t.hero.signals.map((signal) => (
                 <div className="hero-signal-row" key={signal.label}>

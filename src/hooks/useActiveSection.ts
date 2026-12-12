@@ -1,36 +1,56 @@
 import { useEffect, useState } from "react";
 import { NAV_SECTIONS } from "@/constants/sections";
 
+// The active item is the last section whose top has crossed the line under
+// the navbar. A wide observation band skips a short section, because the
+// next one is already inside the band when the short one arrives.
+function sectionAtNavLine(): string {
+  const navHeight = document.querySelector("nav")?.getBoundingClientRect().height ?? 64;
+  const scrollPadding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+  const line = Math.max(navHeight, Number.isFinite(scrollPadding) ? scrollPadding : 0) + 1;
+
+  let current = "";
+  for (const id of NAV_SECTIONS) {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= line) current = id;
+  }
+
+  // The last section can sit on screen without its heading ever reaching the
+  // line, once the page has no further room to scroll.
+  const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  if (atEnd) {
+    const last = [...NAV_SECTIONS].reverse().find((id) => document.getElementById(id));
+    if (last) current = last;
+  }
+
+  return current;
+}
+
 export function useActiveSection() {
   const [active, setActive] = useState("");
 
   useEffect(() => {
-    const visible = new Set<string>();
+    let frame = 0;
 
-    const navHeight = document.querySelector("nav")?.getBoundingClientRect().height ?? 64;
-    const bottomInset = Math.round(window.innerHeight * 0.45);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) visible.add(entry.target.id);
-          else visible.delete(entry.target.id);
-        }
+    const update = () => {
+      frame = 0;
+      const next = sectionAtNavLine();
+      setActive((prev) => (prev === next ? prev : next));
+    };
 
-        // The band starts just under the nav. The last section still inside
-        // it is the one the reader has reached. Ratios are not compared:
-        // the observer only reports them when a section enters or leaves.
-        const current = [...NAV_SECTIONS].reverse().find((id) => visible.has(id)) ?? "";
-        setActive(current);
-      },
-      { rootMargin: `-${Math.ceil(navHeight + 8)}px 0px -${bottomInset}px 0px` },
-    );
+    const schedule = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(update);
+    };
 
-    for (const id of NAV_SECTIONS) {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    }
-
-    return () => observer.disconnect();
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, []);
 
   return active;

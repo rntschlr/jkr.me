@@ -70,7 +70,7 @@ export function Projects() {
                       <ProjectLink
                         href={meta.repo}
                         label={t.projects.code}
-                        ariaLabel={`${item.title}, ${t.projects.code}`}
+                        ariaLabel={`${item.title}, ${t.projects.codeAria}`}
                         icon={<GitHubIcon />}
                       />
                     )}
@@ -78,7 +78,7 @@ export function Projects() {
                       <ProjectLink
                         href={meta.live}
                         label={t.projects.live}
-                        ariaLabel={`${item.title}, ${t.projects.live}`}
+                        ariaLabel={`${item.title}, ${t.projects.liveAria}`}
                         icon={<ExternalLinkIcon />}
                       />
                     )}

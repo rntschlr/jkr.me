@@ -43,6 +43,8 @@ export interface Translation {
     viewGithub: string;
     code: string;
     live: string;
+    codeAria: string;
+    liveAria: string;
     items: Array<{ title: string; desc: string; alt: string }>;
   };
   about: {
@@ -226,10 +228,12 @@ export const translations: Record<"en" | "hu", Translation> = {
     projects: {
       label: "Work",
       heading: "Projects",
-      desc: "Small tools and sites. All of them are online.",
+      desc: "Small tools and sites. The code is on GitHub.",
       viewGithub: "GitHub profile",
       code: "Code",
       live: "Live",
+      codeAria: "source code on GitHub",
+      liveAria: "live site",
       items: [
         {
           title: "Travel blog",
@@ -315,7 +319,7 @@ export const translations: Record<"en" | "hu", Translation> = {
     },
     hero: {
       badge: "Budapest · nyitott vagyok infrastruktúra- és fintech-munkára",
-      eyebrow: "Linux, hálózatok, és szoftver a pénzügyi adatok körül.",
+      eyebrow: "Linux, hálózatok és szoftver a pénzügyi adatok körül.",
       desc: "Öt évet töltöttem a pénzügyben, főleg kockázattal és piacokkal. Linuxot, virtualizációt és hálózatot üzemeltetek, és akkor írok szoftvert, ha a táblázat már nem a jó eszköz. Budapesten élek, és itt dolgozhatok.",
       cta: "Írj rám",
       viewProjects: "Projektek",
@@ -434,10 +438,12 @@ export const translations: Record<"en" | "hu", Translation> = {
     projects: {
       label: "Munkák",
       heading: "Projektek",
-      desc: "Kisebb eszközök és oldalak. Mindegyik fent van.",
+      desc: "Kisebb eszközök és oldalak. A kód a GitHubon van.",
       viewGithub: "GitHub-profil",
       code: "Kód",
       live: "Élő",
+      codeAria: "forráskód a GitHubon",
+      liveAria: "élő oldal",
       items: [
         {
           title: "Utazási blog",

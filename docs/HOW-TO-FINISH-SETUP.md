@@ -4,7 +4,7 @@ Both are already in the UI. They stay hidden while the values in `src/constants/
 
 ## CV
 
-Save the PDF as `public/cv/jack-rentschler-cv.pdf`, then set:
+`public/cv/` is not in the repo yet. Create it, save the PDF as `public/cv/jack-rentschler-cv.pdf`, then set:
 
 ```ts
 export const CV_URL: string | null = "/cv/jack-rentschler-cv.pdf";

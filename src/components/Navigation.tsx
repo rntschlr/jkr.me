@@ -47,7 +47,7 @@ export function Navigation({ theme, onToggleTheme }: NavigationProps) {
             type="button"
             className="lang-toggle"
             onClick={toggleLanguage}
-            aria-label={locale === "en" ? "Switch to Hungarian" : "Switch to English"}
+            aria-label={locale === "en" ? "Switch to Hungarian (HU)" : "Switch to English (EN)"}
           >
             {locale === "en" ? "HU" : "EN"}
           </button>

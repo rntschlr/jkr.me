@@ -24,7 +24,7 @@ export function Skills() {
                 <h3 className="skill-title">{item.title}</h3>
                 <p className="skill-desc">{item.desc}</p>
                 <div className="skill-tags">
-                  {meta.tags.map((tag) => (
+                  {item.tags.map((tag) => (
                     <span key={tag} className="skill-tag">
                       {tag}
                     </span>

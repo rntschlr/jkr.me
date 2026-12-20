@@ -1,6 +1,6 @@
 # johnkrentschler.me
 
-Personal portfolio site for John Rentschler — developer, fintech, and networker.
+Personal site for Jack Rentschler. Infrastructure, Linux, and fintech, based in Budapest.
 
 **Live:** [johnkrentschler.me](https://johnkrentschler.me)
 
@@ -18,7 +18,7 @@ Personal portfolio site for John Rentschler — developer, fintech, and networke
 
 ### Prerequisites
 
-- Node.js 22+
+- Node.js 22.19.0 or later on the 22.x line, or Node.js 24+
 - npm 10+
 - [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/) (included as a dev dependency)
 
@@ -106,6 +106,12 @@ npx wrangler pages deploy dist --project-name=personalportfolio
 Set `RESEND_API_KEY` in your Cloudflare Pages project settings under **Settings → Environment variables**.
 
 Without this variable, the contact form falls back to a `mailto:` link automatically.
+
+## CV and LinkedIn
+
+Both links stay hidden until `src/constants/profile.ts` has a real URL. Steps are in [docs/HOW-TO-FINISH-SETUP.md](docs/HOW-TO-FINISH-SETUP.md).
+
+Skill cards, homelab cards, and project cards each line up with a translation entry by position. Add a row in the data file and in both `en` and `hu`, in the same place.
 
 ## Contact Form
 

@@ -30,7 +30,7 @@ export function Homelab() {
                 <h3 className="lab-title">{item.title}</h3>
                 <p className="lab-desc">{item.desc}</p>
                 <div className="lab-tags">
-                  {meta.tags.map((tag) => (
+                  {item.tags.map((tag) => (
                     <span key={tag} className="lab-tag">
                       {tag}
                     </span>

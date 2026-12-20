@@ -69,16 +69,16 @@ export function Projects() {
                     {meta.repo && (
                       <ProjectLink
                         href={meta.repo}
-                        label="Code"
-                        ariaLabel={`${item.title} — source code on GitHub`}
+                        label={t.projects.code}
+                        ariaLabel={`${item.title}, ${t.projects.codeAria}`}
                         icon={<GitHubIcon />}
                       />
                     )}
                     {meta.live && (
                       <ProjectLink
                         href={meta.live}
-                        label="Live"
-                        ariaLabel={`${item.title} — live site`}
+                        label={t.projects.live}
+                        ariaLabel={`${item.title}, ${t.projects.liveAria}`}
                         icon={<ExternalLinkIcon />}
                       />
                     )}

@@ -110,7 +110,7 @@ export const translations: Record<"en" | "hu", Translation> = {
     hero: {
       badge: "Budapest · open to infrastructure and fintech work",
       eyebrow: "Linux, networking, and software around financial data.",
-      desc: "Five years in finance, mostly risk and markets. I run Linux, virtualisation, and networks, and I write software when a spreadsheet isn't the right tool. I'm in Budapest and I can work here.",
+      desc: "Five years in finance, mostly risk and markets. I run Linux, virtualisation, and networks, and I write software when a spreadsheet isn't the right tool. I'm in Budapest. I have a family reunification visa, and will have work authorization soon.",
       cta: "Get in touch",
       viewProjects: "Projects",
       downloadCv: "Download CV",
@@ -122,7 +122,7 @@ export const translations: Record<"en" | "hu", Translation> = {
       metrics: [
         { value: "5+ yrs", label: "finance, risk, markets" },
         { value: "3+ yrs", label: "writing software" },
-        { value: "Hungary", label: "authorized to work" },
+        { value: "Hungary", label: "reunification visa; authorization soon" },
       ],
       signals: [
         {
@@ -236,19 +236,14 @@ export const translations: Record<"en" | "hu", Translation> = {
       liveAria: "live site",
       items: [
         {
-          title: "Travel blog",
-          desc: "A blog I run for my own trips. The CMS works on a phone, and there's a photo gallery and an RSS feed. Astro and Tailwind, on GitHub Pages.",
-          alt: "Homepage of the travel blog",
+          title: "Tinta",
+          desc: "A Hungarian grammar notebook for English speakers: alphabet, vowel harmony, eighteen noun cases, verb conjugations, and everyday phrases. Interactive workbenches and practice drills. React and TypeScript, on Cloudflare Pages. Progress stays in the browser.",
+          alt: "Tinta homepage, a Hungarian grammar notebook",
         },
         {
           title: "Hungary tracker",
           desc: "A checklist for the documents the Enter Hungary portal asks you to upload. I built it while I was doing the application. Progress stays in the browser.",
           alt: "Hungary tracker with saved document progress",
-        },
-        {
-          title: "Market Pulse",
-          desc: "A Python CLI that prints live crypto prices and the 24-hour change, color-coded. Tests run in CI on every push.",
-          alt: "Terminal running Market Pulse with live crypto prices",
         },
         {
           title: "This site",
@@ -262,11 +257,11 @@ export const translations: Record<"en" | "hu", Translation> = {
       heading: "About",
       h3: "Finance first. Then the systems.",
       p1: "I started in finance: markets, credit, and a lot of spreadsheets. A bad number in that work costs real money, so I still look at systems the same way. What fails, what the figure actually means, and who has to trust it.",
-      p2: "I live in Budapest, and I'm authorized to work in Hungary. I write software when that's the right fix, and I run the machines it sits on. Through 2026 I kept a Proxmox lab at home: DNS, VPN, containers, monitoring, backups. The hardware came with me. I'll stand it back up once the home internet is in.",
+      p2: "I live in Budapest. I have a family reunification visa, and will have work authorization soon. I write software when that's the right fix, and I run the machines it sits on. Through 2026 I kept a Proxmox lab at home: DNS, VPN, containers, monitoring, backups. The hardware came with me. I'll stand it back up once the home internet is in.",
       statFinance: "Years in finance",
       statBuilding: "Years building",
       statHere: "Budapest",
-      statHereLabel: "authorized to work",
+      statHereLabel: "reunification visa; authorization soon",
     },
     contact: {
       label: "Contact",
@@ -279,12 +274,12 @@ export const translations: Record<"en" | "hu", Translation> = {
       locationLabel: "Location",
       locationValue: "Budapest, Hungary",
       workRightsLabel: "Work status",
-      workRightsValue: "Authorized to work in Hungary",
+      workRightsValue: "Family reunification visa; work authorization soon",
       languagesLabel: "Languages",
       languagesValue: "English, fluent · Hungarian, A1–A2 and learning",
       availabilityHeading: "Availability",
       availabilityDesc:
-        "I live in Budapest and I'm authorized to work in Hungary. On-site or hybrid for infrastructure, systems administration, or fintech. Remote is fine too.",
+        "I live in Budapest. I have a family reunification visa, and will have work authorization soon. On-site or hybrid for infrastructure, systems administration, or fintech. Remote is fine too.",
       labelName: "Name",
       labelEmail: "Email",
       labelSubject: "Subject",
@@ -320,7 +315,7 @@ export const translations: Record<"en" | "hu", Translation> = {
     hero: {
       badge: "Budapest · nyitott vagyok infrastruktúra- és fintech-munkára",
       eyebrow: "Linux, hálózatok és szoftver a pénzügyi adatok körül.",
-      desc: "Öt évet töltöttem a pénzügyben, főleg kockázattal és piacokkal. Linuxot, virtualizációt és hálózatot üzemeltetek, és akkor írok szoftvert, ha a táblázat már nem a jó eszköz. Budapesten élek, és itt dolgozhatok.",
+      desc: "Öt évet töltöttem a pénzügyben, főleg kockázattal és piacokkal. Linuxot, virtualizációt és hálózatot üzemeltetek, és akkor írok szoftvert, ha a táblázat már nem a jó eszköz. Budapesten élek. Családegyesítési vízumom van, és hamarosan munkavállalási jogosultságom lesz.",
       cta: "Írj rám",
       viewProjects: "Projektek",
       downloadCv: "Önéletrajz",
@@ -332,7 +327,7 @@ export const translations: Record<"en" | "hu", Translation> = {
       metrics: [
         { value: "5+ év", label: "pénzügy, kockázat, piacok" },
         { value: "3+ év", label: "szoftver" },
-        { value: "Magyarország", label: "munkavállalásra jogosult" },
+        { value: "Magyarország", label: "családegyesítési vízum; hamarosan jogosultság" },
       ],
       signals: [
         {
@@ -446,19 +441,14 @@ export const translations: Record<"en" | "hu", Translation> = {
       liveAria: "élő oldal",
       items: [
         {
-          title: "Utazási blog",
-          desc: "A saját utazásaimhoz vezetem. A tartalomkezelő telefonon is használható, van fotógaléria és RSS. Astro és Tailwind, GitHub Pages-en.",
-          alt: "Az utazási blog kezdőlapja",
+          title: "Tinta",
+          desc: "Magyar nyelvtani jegyzet angolul beszélőknek: ábécé, hangrendi illeszkedés, tizennyolc névszói eset, igeragozás és mindennapi kifejezések. Interaktív munkafelületek és gyakorlófeladatok. React és TypeScript, Cloudflare Pages-en. A haladás a böngészőben marad.",
+          alt: "A Tinta kezdőlapja, egy magyar nyelvtani jegyzet",
         },
         {
           title: "Hungary tracker",
           desc: "Ellenőrzőlista az Enter Hungary portálhoz kért dokumentumokról. A saját ügyintézésem közben írtam. A haladás a böngészőben marad.",
           alt: "A Hungary tracker mentett dokumentumállapottal",
-        },
-        {
-          title: "Market Pulse",
-          desc: "Python CLI, ami kiírja az élő kriptovaluta-árakat és a 24 órás változást, színnel jelölve. A tesztek minden push-nál lefutnak a CI-ben.",
-          alt: "Terminál, amelyben a Market Pulse élő kriptoárakat listáz",
         },
         {
           title: "Ez az oldal",
@@ -472,11 +462,11 @@ export const translations: Record<"en" | "hu", Translation> = {
       heading: "Rólam",
       h3: "Először a pénzügy. Aztán a rendszerek.",
       p1: "A pénzügyben kezdtem: piacok, hitel, sok táblázat. Ott egy rossz szám pénzbe kerül, és a rendszereket is így nézem. Mi romlik el, mit jelent a szám, és kinek kell megbíznia benne.",
-      p2: "Budapesten élek, és jogosult vagyok Magyarországon dolgozni. Szoftvert írok, ha az a jó megoldás, és üzemeltetem a gépeket, amelyeken fut. 2026-ig otthon Proxmox labort tartottam: DNS, VPN, konténerek, monitorozás, mentések. A hardver velem jött. Az otthoni internet bekötése után állítom fel újra.",
+      p2: "Budapesten élek. Családegyesítési vízumom van, és hamarosan munkavállalási jogosultságom lesz. Szoftvert írok, ha az a jó megoldás, és üzemeltetem a gépeket, amelyeken fut. 2026-ig otthon Proxmox labort tartottam: DNS, VPN, konténerek, monitorozás, mentések. A hardver velem jött. Az otthoni internet bekötése után állítom fel újra.",
       statFinance: "Év a pénzügyben",
       statBuilding: "Év fejlesztéssel",
       statHere: "Budapest",
-      statHereLabel: "munkavállalásra jogosult",
+      statHereLabel: "családegyesítési vízum; hamarosan jogosultság",
     },
     contact: {
       label: "Kapcsolat",
@@ -489,12 +479,12 @@ export const translations: Record<"en" | "hu", Translation> = {
       locationLabel: "Helyszín",
       locationValue: "Budapest, Magyarország",
       workRightsLabel: "Munkavállalás",
-      workRightsValue: "Magyarországi munkavállalásra jogosult",
+      workRightsValue: "Családegyesítési vízum; hamarosan munkavállalási jogosultság",
       languagesLabel: "Nyelvek",
       languagesValue: "Angol, folyékony · Magyar, A1–A2, tanulom",
       availabilityHeading: "Elérhetőség",
       availabilityDesc:
-        "Budapesten élek, és jogosult vagyok itt dolgozni. Helyszíni vagy hibrid infrastruktúra, rendszergazdai vagy fintech munkára. A távmunka is megfelel.",
+        "Budapesten élek. Családegyesítési vízumom van, és hamarosan munkavállalási jogosultságom lesz. Helyszíni vagy hibrid infrastruktúra, rendszergazdai vagy fintech munkára. A távmunka is megfelel.",
       labelName: "Név",
       labelEmail: "E-mail",
       labelSubject: "Tárgy",

@@ -16,4 +16,4 @@ That shows a download button in the hero. A 404 on click means the filename or f
 
 Set `LINKEDIN_URL` to the full profile URL. Add the same URL to `sameAs` in `index.html`.
 
-The site says Budapest, and that I'm authorized to work in Hungary. LinkedIn should say the same, including the location.
+The site says Budapest, and that I have a family reunification visa and will have work authorization soon. LinkedIn should say the same, including the location.
